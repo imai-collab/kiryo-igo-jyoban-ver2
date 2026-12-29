@@ -19,6 +19,7 @@ import type {
   BoardState,
   CoachApiResponse,
   CoachFeedback,
+  CompletionMark,
   GamePhase,
   JosekiBranch,
   JosekiLesson,
@@ -46,6 +47,7 @@ interface CoachPanelProps {
   quizIndex: number;
   quizTotal: number;
   quizCompleted: boolean;
+  quizCompletionMark?: CompletionMark | null;
   quizScore: { best: number; attempts: number };
   quizSelectedCandidate: QuizCandidate | null;
   quizCustomFeedback: string | null;
@@ -82,6 +84,7 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({
   quizIndex,
   quizTotal,
   quizCompleted,
+  quizCompletionMark,
   quizScore,
   quizSelectedCandidate,
   quizCustomFeedback,
@@ -326,13 +329,39 @@ export const CoachPanel: React.FC<CoachPanelProps> = ({
               <div className="space-y-4 rounded-[5px] border border-[#D5E2DA] bg-[#F5F8F6] p-4">
                 <div className="flex items-center gap-2 text-[#2E6F4E]">
                   <CheckCircle2 className="h-5 w-5 shrink-0" />
-                  <span className="text-sm font-semibold">この定石の練習をクリアしました</span>
+                  <span className="text-sm font-semibold">
+                    この定石の練習をクリアしました
+                    {quizCompletionMark && (
+                      <span className="ml-2 font-mono text-base text-[#1E1C1A]">
+                        {quizCompletionMark === 'no_hints_perfect'
+                          ? '⭕️'
+                          : quizCompletionMark === 'no_hints_mistake'
+                            ? '▲'
+                            : quizCompletionMark === 'hints_perfect'
+                              ? '✓'
+                              : '△'}
+                      </span>
+                    )}
+                  </span>
                 </div>
                 <p className="text-[13.5px] leading-relaxed text-[#2C332F]">
                   {lesson.keyPrinciple}
                 </p>
                 <div className="text-xs text-[#4F5D55] tabular-nums">
                   初回の正解数：{quizScore.best} / {quizTotal} 問 · 回答回数：{quizScore.attempts} 回
+                  {quizCompletionMark && (
+                    <>
+                      {' '}
+                      · 記録：
+                      {quizCompletionMark === 'no_hints_perfect'
+                        ? 'おすすめ候補OFF・全問正解'
+                        : quizCompletionMark === 'no_hints_mistake'
+                          ? 'おすすめ候補OFF・途中修正あり'
+                          : quizCompletionMark === 'hints_perfect'
+                            ? 'おすすめ候補ON・全問正解'
+                            : 'おすすめ候補ON・途中修正あり'}
+                    </>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <button

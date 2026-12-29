@@ -16,6 +16,12 @@ export type MoveGrade = 'best' | 'good' | 'bad';
 
 export type GamePhase = '布石' | '定石' | '中盤への展開';
 
+export type CompletionMark =
+  | 'hints_perfect'     // ✓ おすすめ候補ON・間違えずにクリア
+  | 'hints_mistake'     // △ おすすめ候補ON・途中で間違えたがクリア
+  | 'no_hints_perfect'  // ⭕️ おすすめ候補OFF・間違えずにクリア
+  | 'no_hints_mistake'; // ▲ おすすめ候補OFF・途中で間違えたがクリア
+
 export interface MoveRecord {
   moveNumber: number;
   color: StoneColor;
